@@ -1,0 +1,26 @@
+<h1>Albums</h1>
+<h3><a href="{% url 'home' %}">Home Page</a></h3>
+<ul>
+    {%for album in albums %}
+        {% if user.is_authenticated %}
+            {% if user.musicmanageruser %}
+                {% if user.musicmanageruser.role == 'artist' %}
+                    {% if album.artist == user.musicmanageruser.display_name %}
+                        <li>
+                            {{album.title}} by {{album.artist}}
+                            <a href="{% url 'details' pk=album.id %}">View</a>
+                        </li>
+                    {% endif %}
+                {% else %}
+                    <li>
+                        {{ album.title}} by {{ album.artist}} 
+                        <a href="{% url 'details' pk=album.id %}">View</a>
+                    </li>
+                {% endif %}
+            {% endif %} 
+        {% endif %}     
+    {% endfor %}
+    {% if user.musicmanageruser.role == 'editor' %}
+    <a href="http://127.0.0.1:8000/albums/new/"> Create New Album</a>
+    {% endif %}
+</ul>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Details</title>
+</head>
+<body>
+    <h1>Album Details</h1>
+    <table>
+        <tr>
+            <th>Title</th>
+            <td>{{ album.title }}</td>
+        </tr>
+        <tr>
+            <th>Artist</th>
+            <td>{{ album.artist }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ album.description }}</td>
+        </tr>
+        <tr>
+            <th>Price</th>
+            <td>${{ album.price }}</td>
+        </tr>
+        <tr>
+            <th>Format</th>
+            <td>{{ album.format }}</td>
+        </tr>
+        <tr>
+            <th>Release Date</th>
+            <td>{{ album.release_date }}</td>
+        </tr>
+        <tr>
+            {% if album.cover_image %}
+                <img src="{{ album.cover_image.url }}" alt="{{ album.title }} Cover Image" style="max-width: 400px;">
+            {% else %}
+               <img src="/media/no_cover.jpg" alt="Default Cover">
+            {% endif %}
+        </tr>
+    </table>
+
+    <p>
+        {% if user.musicmanageruser %}
+            <p>Role: {{ user.musicmanageruser.role }}</p>
+            <p>Display Name: {{ user.musicmanageruser.display_name }}</p>
+        {% endif %}
+        {% if user.musicmanageruser.role == 'editor' %}
+        <a href="{% url 'album_delete' album.id %}">Delete</a>
+        <a href="{% url 'album_edit' album.id %}">Edit Album</a> 
+
+        {% elif user.musicmanageruser.role == 'artist' and album.artist == user.musicmanageruser.display_name %}
+        <a href="{% url 'album_edit' album.id %}">Edit Album</a> 
+        {% endif %}
+    </p>
+
+    <p><a href="{% url 'home' %}">Back to Album List</a></p>
+</body>
+</html>
