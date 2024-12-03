@@ -8,12 +8,21 @@ class SongSerializer(serializers.ModelSerializer):
         model = Song
         fields = ['id', 'title', 'running_time']
 
+# Serializer for the AlbumTracklistItem through model
+class AlbumTracklistItemSerializer(serializers.ModelSerializer):
+    song_name = serializers.ReadOnlyField(source='song.title')
+    album_title = serializers.ReadOnlyField(source='album.title')
+    
+    class Meta:
+        model = AlbumTracklistItem
+        fields = ['id' ,'song', 'song_name', 'album', 'album_title', 'position']
+
 # Serializer for the Album model
 class AlbumSerializer(serializers.ModelSerializer):
     short_description = serializers.SerializerMethodField()
     release_year = serializers.SerializerMethodField()
     total_playtime = serializers.SerializerMethodField()
-    songs = SongSerializer(many=True)
+    songs = AlbumTracklistItemSerializer(many=True, source='tracklist', read_only=True)
 
     class Meta:
         model = Album
@@ -35,15 +44,6 @@ class AlbumSerializer(serializers.ModelSerializer):
         if obj.description:
             return obj.description[:255] + '_' if len(obj.description) > 255 else obj.description
         return ''
-
-# Serializer for the AlbumTracklistItem through model
-class AlbumTracklistItemSerializer(serializers.ModelSerializer):
-    song = SongSerializer()
-    album = AlbumSerializer()
-
-    class Meta:
-        model = AlbumTracklistItem
-        fields = ['id' ,'song', 'album', 'position']
 
 # Serializer for the User model
 class UserSerializer(serializers.ModelSerializer):

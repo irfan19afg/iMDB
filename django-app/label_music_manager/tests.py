@@ -32,7 +32,7 @@ class AlbumViewTests(TestCase):
 
     def test_unauthenticated_user_access(self):
         # Unauthenticated user can view album list and details
-        response = self.client.get(reverse('album'))
+        response = self.client.get(reverse('home'))
         self.assertEqual(response.status_code, 200)
 
         response = self.client.get(reverse('details', kwargs={'pk': self.album.pk}))
@@ -46,7 +46,7 @@ class AlbumViewTests(TestCase):
         self.client.login(username='viewer', password='testpass')
 
         # Viewer can view album list and details
-        response = self.client.get(reverse('album'))
+        response = self.client.get(reverse('home'))
         self.assertEqual(response.status_code, 200)
 
         response = self.client.get(reverse('details', kwargs={'pk': self.album.pk}))
@@ -91,12 +91,12 @@ class AlbumViewTests(TestCase):
         self.client.login(username='artist', password='testpass')
 
         # Artist can view and edit their albums
-        response = self.client.get(reverse('album'))
+        response = self.client.get(reverse('home'))
         self.assertEqual(response.status_code, 200)
 
         response = self.client.post(reverse('album_edit', kwargs={'pk': self.album.pk}), {
             'title': "Updated Album",
-            'artist': self.album.art,
+            'artist': self.album.artist,
             'price': 11.99,
             'format': "CD",
             'release_date': "2024-01-01",

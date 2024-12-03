@@ -44,11 +44,11 @@ function Album() {
             <p>{data.description}</p>
             <h3>Songs:</h3>
             <ul>
-                {data.songs.map((song) => (
-                    <li key={song.id}>
-                        <strong>{song.title}</strong> ({song.running_time} seconds)
+                {data.songs.map((songs, index) => (
+                    <li key={songs.id}>
+                        {index + 1}. {songs.song_name}
                     </li>
-                ))}
+            ))}
             </ul>
         </Container>
     );
