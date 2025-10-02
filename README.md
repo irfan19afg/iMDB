@@ -1,4 +1,4 @@
-# COM2025 coursework skeleton
+# iMDB skeleton
 
 ## Getting started with the Django application
 - From the command line, navigate to the `django-app` folder using `cd django-app`
